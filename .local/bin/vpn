@@ -144,6 +144,7 @@ vpnlog "START host=$VPN_HOST pid=$$"
 # VPN_KEEPALIVE_TARGETS is set in the config; VPN_KEEPALIVE=0 turns it off.
 if [ "$VPN_KEEPALIVE" != "0" ] && [ -n "$VPN_KEEPALIVE_TARGETS" ] \
         && command -v vpn-keepalive &> /dev/null; then
+    pkill -u "$USER" -f "bin/vpn-keepalive" 2>/dev/null   # one at a time
     vpn-keepalive > /dev/null 2>&1 &
     KEEPALIVE_PID=$!
 fi
